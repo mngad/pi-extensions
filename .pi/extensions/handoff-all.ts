@@ -16,7 +16,7 @@
  * Usage: drop in .pi/extensions/ or ~/.pi/agent/extensions/
  */
 
-import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { SessionManager } from "@earendil-works/pi-coding-agent";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -45,7 +45,7 @@ function formatTimestamp(date: Date): string {
 export default function (pi: ExtensionAPI) {
 	pi.registerCommand("handoff-all", {
 		description: "Create AI-generated handoff documents for all recent pi sessions (default: last 7 days)",
-		handler: async (args: string, ctx: ExtensionCommandContext) => {
+		handler: async (args: string, ctx) => {
 			const days = parseInt(args, 10) || 7;
 			const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
@@ -145,7 +145,7 @@ export default function (pi: ExtensionAPI) {
 			].join("\n");
 
 			// Inject the prompt as a user message
-			await ctx.sendUserMessage(prompt);
+			await pi.sendUserMessage(prompt);
 
 			ctx.ui.notify(
 				`Queued handoff generation for ${recent.length} session(s). Agent will write to ${batchDir}`,
