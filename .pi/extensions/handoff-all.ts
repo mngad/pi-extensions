@@ -20,6 +20,7 @@ import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-c
 import { SessionManager } from "@earendil-works/pi-coding-agent";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import os from "node:os";
 
 interface HandoffSettings {
 	outputDir?: string;
